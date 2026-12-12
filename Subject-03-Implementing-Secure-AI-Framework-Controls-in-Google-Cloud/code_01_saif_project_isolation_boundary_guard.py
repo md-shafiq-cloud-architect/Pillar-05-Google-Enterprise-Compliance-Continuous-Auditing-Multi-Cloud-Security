@@ -1,6 +1,6 @@
 # Topic: SAIF Multi-Project Isolation & Shared Responsibility Perimeter Guard
 # Keywords/Synonyms: gcp, saif, project-isolation, security-project, data-project, artifact-project
-# Cloud, Pillar & Subject: GCP | Pillar-05-Google-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security | Subject-03-Implementing-Secure-AI-Framework-Controls-in-Google-Cloud
+# Cloud, Pillar & Subject: GCP | Pillar-05-Google-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security | Subject-03
 # Linked Notes: Subject-03 -> Notes [1]
 
 import os
@@ -13,7 +13,7 @@ LEAST_PRIVILEGE_POLICY = {
         "aiplatform.endpoints.predict",
         "resourcemanager.projects.get",
     ],
-    "forbidden_cross_project_roles": ["roles/owner", "roles/editor"],
+    "cross_project_isolation": "STRICT_DENY_PRIMITIVE_ROLES",
 }
 
 def verify_project_lock(project_client=None):
